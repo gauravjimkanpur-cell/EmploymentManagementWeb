@@ -1,0 +1,38 @@
+@{
+    ViewData["Title"] = "Login";
+}
+
+<div class="login-wrapper">
+    <div class="card login-card mx-auto mt-5 border shadow-sm">
+        <div class="card-body">
+            <div class="text-center mb-4">
+                <h2 class="brand-title mt-2 text-dark">Employee Management</h2>
+            </div>
+            
+            <div id="login-error-alert" class="alert alert-danger d-none" role="alert">
+                <i class="fa-solid fa-triangle-exclamation me-2"></i> <span id="login-error-msg">Invalid credentials</span>
+            </div>
+
+            <form id="loginForm">
+                <div class="mb-3">
+                    <label for="usernameInput" class="form-label text-muted small fw-semibold">USERNAME</label>
+                    <div class="input-group">
+                        <span class="input-group-text bg-light border-end-0 text-muted"><i class="fa-solid fa-user"></i></span>
+                        <input type="text" class="form-control form-control-custom border-start-0" id="usernameInput" placeholder="Enter username" required>
+                    </div>
+                </div>
+                <div class="mb-4">
+                    <label for="passwordInput" class="form-label text-muted small fw-semibold">PASSWORD</label>
+                    <div class="input-group">
+                        <span class="input-group-text bg-light border-end-0 text-muted"><i class="fa-solid fa-lock"></i></span>
+                        <input type="password" class="form-control form-control-custom border-start-0" id="passwordInput" placeholder="Enter password" required>
+                    </div>
+                </div>
+                <button type="button" class="btn btn-primary w-100 py-3" id="loginBtn">
+                    <span id="loginBtnText">Sign In</span>
+                    <span id="loginBtnSpinner" class="spinner-border spinner-border-sm d-none" role="status" aria-hidden="true"></span>
+                </button>
+            </form>
+        </div>
+    </div>
+</div>

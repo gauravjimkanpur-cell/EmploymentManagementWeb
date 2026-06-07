@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - Employee Management</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+</head>
+<body>
+    <header id="appHeader" style="display: none;">
+        <nav class="navbar navbar-expand-lg navbar-light bg-white border-bottom shadow-sm">
+            <div class="container">
+                <a class="navbar-brand d-flex align-items-center" asp-controller="Home" asp-action="Index">
+                    <span class="fw-bold text-dark">Employee Management</span>
+                </a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="navbarNav">
+                    <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                        <li class="nav-item">
+                            <a class="nav-link" href="#" id="menu-dashboard">
+                                <i class="fa-solid fa-chart-pie me-1"></i> Dashboard
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="#" id="menu-employees">
+                                <i class="fa-solid fa-users me-1"></i> Employees
+                            </a>
+                        </li>
+                    </ul>
+                    <div class="d-flex align-items-center text-dark">
+                        <div class="me-3 text-end">
+                            <div class="fw-semibold text-dark" id="navUsername">Username</div>
+                            <span class="badge bg-secondary" id="navRole">User</span>
+                        </div>
+                        <button class="btn btn-outline-primary btn-sm me-2" id="navChangePasswordBtn">
+                            <i class="fa-solid fa-key"></i> Change Password
+                        </button>
+                        <button class="btn btn-outline-danger btn-sm" id="navLogoutBtn">
+                            <i class="fa-solid fa-right-from-bracket"></i> Logout
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <div class="container my-4">
+        <main role="main">
+            @RenderBody()
+        </main>
+    </div>
+
+    <footer class="footer text-muted border-top py-3 bg-white">
+        <div class="container text-center">
+            &copy; 2026 - Employee Management System
+        </div>
+    </footer>
+
+<div class="modal fade" id="changePasswordModal" tabindex="-1" aria-labelledby="changePasswordModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content bg-white text-dark border-0 shadow-lg">
+            <div class="modal-header border-bottom">
+                <h5 class="modal-title fw-bold" id="changePasswordModalLabel">Change Password</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <form id="changePasswordForm">
+                <div class="modal-body">
+                    <div id="change-pwd-error-alert" class="alert alert-danger d-none" role="alert">
+                        <i class="fa-solid fa-circle-exclamation me-2"></i> <span id="change-pwd-error-msg">Error</span>
+                    </div>
+                    <div class="mb-3">
+                        <label for="oldPassword" class="form-label text-muted small fw-semibold">CURRENT PASSWORD *</label>
+                        <input type="password" class="form-control" id="oldPassword" placeholder="Enter current password" required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="newPassword" class="form-label text-muted small fw-semibold">NEW PASSWORD *</label>
+                        <input type="password" class="form-control" id="newPassword" placeholder="Enter new password" required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="confirmPassword" class="form-label text-muted small fw-semibold">CONFIRM NEW PASSWORD *</label>
+                        <input type="password" class="form-control" id="confirmPassword" placeholder="Confirm new password" required>
+                    </div>
+                </div>
+                <div class="modal-footer border-top">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                    <button type="button" class="btn btn-primary" id="saveChangePasswordBtn">Change Password</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/auth.js" asp-append-version="true"></script>
+    <script src="~/js/app.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>
